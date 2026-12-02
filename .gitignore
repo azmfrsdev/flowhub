@@ -24,3 +24,16 @@ Thumbs.db
 
 # Local tool config
 .claude/
+
+# Pitch deck: the organiser's template stays local; panels are build output
+docs/pitch-deck/template/
+docs/pitch-deck/build/
+
+# Launch videos from /brag stay local
+brag-output*/
+
+# Organiser emails and templates for the finale stay local
+final-submission/
+
+# Firebase Hosting deploy cache
+.firebase/

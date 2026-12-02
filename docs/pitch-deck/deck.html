@@ -38,6 +38,15 @@
   .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--cream);
            margin: 0 auto 28px; break-after: page; page-break-after: always; }
   @media print { body { background: none; } .slide { margin: 0; } }
+  /* Panel mode: each slide is rendered as the content area of a template slide, which brings its own
+     header bar and section title, so our kicker and footer are hidden. */
+  body.panels { background: transparent; padding: 0; }
+  body.panels .kicker, body.panels .foot { display: none !important; }
+  body.panels .slide { margin: 0 0 24px; }
+  /* The white variant keeps the template's own white page; the cream accents inside cards stay. */
+  body.panels.white .slide { background: #fff; }
+  .slide.s-links { height: 380px; }
+  .slide.s-brand { width: 640px; height: 330px; background: transparent; }
   @media screen { body { padding: 28px 0; } }
 
   /* ---------- type ---------- */
@@ -113,22 +122,6 @@
 
   .wires { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible; }
   .stamp { position: absolute; font-family: var(--hand); color: var(--bad); border: 3px solid var(--bad); border-radius: 8px; padding: 0 10px; font-size: 26px; letter-spacing: 1px; background: oklch(1 0 0 / 0.75); }
-
-  /* ======== slide 1: cover ======== */
-  .s1 .sticker { position: absolute; left: 60px; top: 58px; font-size: 22px; transform: rotate(-2deg); }
-  .s1 .theme { position: absolute; left: 60px; top: 112px; font-family: var(--hand); font-size: 25px; line-height: 1.1; color: var(--brand-ink); }
-  .s1 .theme b { font-weight: 400; color: var(--ink); -webkit-text-stroke: 0.4px var(--ink); }
-  .s1 .name { position: absolute; left: 52px; top: 150px; font-family: var(--hand); font-size: 156px; line-height: 1; -webkit-text-stroke: 1.2px var(--ink); }
-  .s1 .tag { position: absolute; left: 60px; top: 318px; width: 580px; font-family: var(--hand); font-size: 33px; line-height: 1.15; }
-  .s1 .vision { position: absolute; left: 60px; top: 440px; width: 560px; padding: 18px 22px 18px; }
-  .s1 .vision .lbl { position: absolute; top: -15px; left: 18px; }
-  .s1 .vision p { margin: 4px 0 12px; font-family: var(--hand); font-size: 27px; line-height: 1.1; }
-  .s1 .vision ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-  .s1 .vision li { display: flex; align-items: center; gap: 10px; font-size: 17px; }
-  .s1 .vision li .mk { width: 112px; justify-content: flex-start; }
-  .s1 .hero { position: absolute; right: 26px; top: 66px; width: 590px; }
-  .s1 .live { position: absolute; left: 60px; bottom: 22px; font-size: 13px; color: var(--muted); }
-  .s1 .live b { color: var(--ink); font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
 
   /* ======== slide 2: problem ======== */
   .s2 .jobs { position: absolute; left: 56px; right: 56px; top: 186px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
@@ -231,13 +224,12 @@
   .s7 .cap7 { position: absolute; top: 332px; width: 375px; }
   .s7 .cap7 h3 { font-size: 24px; line-height: 1; display: flex; gap: 8px; align-items: center; }
   .s7 .cap7 p { margin: 3px 0 0; font-size: 13px; line-height: 1.28; }
-  .s7 .eval { position: absolute; left: 44px; right: 44px; top: 586px; height: 84px; display: grid; grid-template-columns: 170px repeat(6, 1fr); align-items: stretch; padding: 0; overflow: hidden; }
-  .s7 .eval .lbl { background: var(--ink); color: #fff; padding: 9px 12px; font-family: var(--hand); font-size: 18px; line-height: 1.05; display: flex; flex-direction: column; justify-content: center; }
-  .s7 .eval .lbl small { font-family: var(--body); font-size: 10.5px; color: var(--yellow); margin-top: 4px; line-height: 1.2; }
-  .s7 .eval .m { padding: 6px 10px; border-left: 2px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
-  .s7 .eval .m b { font-family: var(--hand); font-weight: 400; font-size: 29px; line-height: 1; }
-  .s7 .eval .m span { font-size: 11.5px; line-height: 1.2; color: var(--muted); }
-  .s7 .eval .m.good b { color: var(--ok); }
+  .s7 .flow7 { position: absolute; left: 44px; right: 44px; top: 586px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .s7 .flow7 span { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 13px; white-space: nowrap; box-shadow: 2px 2px 0 var(--ink); }
+  .s7 .flow7 .g { background: var(--yellow); font-family: var(--hand); font-size: 16px; padding: 3px 11px; }
+  .s7 .flow7 .st { background: var(--ai-soft); }
+  .s7 .flow7 .st b { font-weight: 700; color: var(--ai); }
+  .s7 .flow7 i { font-style: normal; font-weight: 700; }
 
   /* ======== slide 8: what's new ======== */
   .s8 .grid { position: absolute; left: 50px; right: 50px; top: 150px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 236px 236px; gap: 26px 30px; }
@@ -255,11 +247,12 @@
   .s9 .box h4 { margin: 0; font-family: var(--hand); font-weight: 400; font-size: 21px; line-height: 1.02; }
   .s9 .box p { margin: 3px 0 0; font-size: 12.3px; line-height: 1.28; }
   .s9 .gcp { position: absolute; left: 22px; top: 224px; width: 1236px; height: 376px; border: 2.5px dashed var(--ink); border-radius: 20px; background: oklch(0.99 0.012 95 / 0.55); }
-  .s9 .run { left: 40px; top: 240px; width: 1200px; height: 124px; background: var(--yellow-soft); box-shadow: 6px 6px 0 var(--ink); border-width: 3px; }
+  .s9 .live { left: 40px; top: 240px; width: 230px; height: 124px; background: var(--yellow-soft); box-shadow: 5px 5px 0 var(--ink); border-width: 3px; }
+  .s9 .run { left: 290px; top: 240px; width: 950px; height: 124px; background: var(--yellow-soft); box-shadow: 6px 6px 0 var(--ink); border-width: 3px; }
   .s9 .inner { position: absolute; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; }
   .s9 .inner h5 { margin: 0; font-family: var(--hand); font-weight: 400; font-size: 18px; line-height: 1.02; }
   .s9 .inner p { margin: 3px 0 0; font-size: 11.8px; line-height: 1.25; }
-  .s9 .gem { left: 714px; top: 404px; width: 526px; height: 180px; background: var(--ai-soft); border-color: var(--ai); box-shadow: 5px 5px 0 var(--ai); }
+  .s9 .gem { left: 714px; top: 404px; width: 526px; height: 186px; background: var(--ai-soft); border-color: var(--ai); box-shadow: 5px 5px 0 var(--ai); }
   .s9 .gem h4 { color: var(--ai); -webkit-text-stroke: 0.35px var(--ai); }
   .s9 .model { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; font-size: 12.3px; line-height: 1.25; }
   .s9 .model .tier { flex: none; margin-top: 1px; min-width: 64px; text-align: center; }
@@ -273,7 +266,7 @@
   .s9 .lgs .lg { margin-left: 6px; }
 
   /* ======== slide 10: impact ======== */
-  .s10 .rings { position: absolute; left: 26px; top: 136px; width: 540px; height: 540px; }
+  .s10 .rings { position: absolute; left: 36px; top: 134px; width: 520px; height: 520px; }
   .s10 .rows { position: absolute; left: 600px; right: 52px; top: 150px; display: grid; gap: 14px; }
   .s10 .row { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 11px 16px 12px 14px; }
   .s10 .row .dot { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); margin-top: 3px; }
@@ -309,23 +302,11 @@
   .s12 .stop .when { position: absolute; top: -14px; right: 12px; font-size: 14px; padding: 2px 9px; box-shadow: 2px 2px 0 var(--ink); }
   .s12 .zone { position: absolute; font-family: var(--hand); font-size: 30px; line-height: 1; }
   .s12 .zone small { display: block; font-size: 16px; color: var(--muted); }
-  .s12 .built { position: absolute; left: 50px; top: 158px; width: 340px; padding: 14px 16px; }
+  .s12 .built { position: absolute; left: 46px; top: 158px; width: 372px; padding: 14px 16px; }
   .s12 .built h3 { font-size: 26px; }
   .s12 .built ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13.5px; }
   .s12 .built li { display: flex; gap: 7px; align-items: flex-start; line-height: 1.25; }
   .s12 .built li svg { width: 15px; height: 15px; flex: none; stroke: var(--ok); stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
-
-  /* ======== slide 13: close ======== */
-  .s13 .hero { position: absolute; left: 30px; top: 60px; width: 560px; }
-  .s13 .big { position: absolute; left: 610px; top: 78px; font-family: var(--hand); font-size: 78px; line-height: 0.95; -webkit-text-stroke: 0.9px var(--ink); }
-  .s13 .motto { position: absolute; left: 614px; top: 250px; display: grid; gap: 7px; }
-  .s13 .motto div { display: flex; gap: 10px; align-items: center; font-family: var(--hand); font-size: 25px; line-height: 1; }
-  .s13 .motto .mk { width: 112px; }
-  .s13 .trythis { position: absolute; left: 610px; right: 52px; top: 404px; padding: 16px 20px 16px; }
-  .s13 .trythis h3 { font-size: 27px; line-height: 1; margin-bottom: 10px; }
-  .s13 .trythis ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-  .s13 .trythis li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; line-height: 1.3; }
-  .s13 .trythis .badge { min-width: 28px; height: 28px; font-size: 16px; flex: none; }
 
   /* ======== slide 14: sources ======== */
   .s14 .cols { position: absolute; left: 44px; right: 44px; top: 150px; display: grid; grid-template-columns: 1.08fr 1fr 0.92fr; gap: 22px; }
@@ -343,32 +324,85 @@
   .s14 .from { font-size: 12.2px; line-height: 1.32; color: var(--muted); margin-top: 3px; }
   .s14 .url { display: block; font-family: var(--mono); font-size: 10.2px; line-height: 1.3; color: var(--info); margin-top: 3px; word-break: break-all; }
   .s14 .note { position: absolute; left: 44px; right: 120px; top: 676px; font-size: 12px; color: var(--muted); }
+
+  /* ======== features ======== */
+  .sf .grid { position: absolute; left: 44px; right: 44px; top: 140px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 112px); gap: 17px 18px; }
+  .sf .card { position: relative; padding: 11px 13px 8px; }
+  .sf .card .top { display: flex; align-items: center; gap: 8px; }
+  .sf .card .badge { min-width: 26px; height: 26px; font-size: 15px; }
+  .sf .card svg.ic { width: 26px; height: 26px; flex: none; stroke: var(--ink); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .sf .card h3 { font-size: 21px; line-height: 1; }
+  .sf .card p { font-size: 12.8px; line-height: 1.3; margin: 6px 0 0; }
+  .sf .ph { position: absolute; top: -11px; right: 12px; font-family: var(--hand); font-size: 13px; line-height: 1; padding: 3px 8px 2px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; }
+  .sf .know .ph { background: var(--yellow); } .sf .find .ph { background: var(--info-soft); } .sf .win .ph { background: var(--ok-soft); }
+  .sf .close .ph { background: var(--priv-soft); } .sf .trust .ph { background: var(--ai-soft); }
+
+  /* ======== technologies ======== */
+  .st .grid { position: absolute; left: 44px; right: 44px; top: 142px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 198px 198px; gap: 18px 20px; }
+  .st .tc { padding: 12px 16px; }
+  .st .tc.gem { background: var(--ai-soft); border-color: var(--ai); box-shadow: 5px 5px 0 var(--ai); }
+  .st .hd { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .st .hd .lg { flex: none; }
+  .st .hd h3 { font-size: 30px; line-height: 1; }
+  .st .tc.gem h3 { color: var(--ai); -webkit-text-stroke: 0.35px var(--ai); }
+  .st .role { font-size: 13.5px; color: var(--muted); line-height: 1.25; margin-top: 2px; }
+  .st .pt { display: grid; grid-template-columns: 18px 1fr; gap: 7px; font-size: 14.6px; line-height: 1.3; margin-top: 6px; }
+  .st .pt svg { width: 16px; height: 16px; stroke: var(--ok); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+  .st .pt b { font-weight: 700; }
+  .st .also { position: absolute; left: 44px; right: 44px; top: 572px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 7px 8px; align-items: center; }
+  .st .also .lbl { font-family: var(--hand); font-size: 20px; margin-right: 4px; }
+  .st .also .chip { display: inline-flex; align-items: center; gap: 5px; background: var(--cream); border: 1.5px solid var(--ink); border-radius: 8px; padding: 3px 8px; font-size: 12.5px; line-height: 1.2; }
+  .st .lg { display: inline-block; object-fit: contain; }
+
+  /* ======== benchmarking ======== */
+  .sb .ev { position: absolute; left: 44px; top: 142px; width: 610px; height: 452px; padding: 14px 18px; }
+  .sb .lv { position: absolute; left: 680px; top: 142px; width: 556px; height: 452px; padding: 14px 18px; }
+  .sb h3 { font-size: 25px; line-height: 1; }
+  .sb .sub { font-size: 12px; color: var(--muted); margin: 3px 0 8px; line-height: 1.3; }
+  .sb table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .sb th { text-align: left; font-weight: 700; font-size: 11.5px; color: var(--muted); padding: 4px 6px; border-bottom: 2px solid var(--ink); }
+  .sb td { padding: 6px 6px; border-bottom: 1.5px dashed var(--line); line-height: 1.25; }
+  .sb tr:last-child td { border-bottom: 0; }
+  .sb td.r { font-family: var(--hand); font-size: 21px; line-height: 1; white-space: nowrap; }
+  .sb td.t { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .sb td.ok { color: var(--ok); font-weight: 800; text-align: center; }
+  .sb .bar { margin-top: 14px; }
+  .sb .bar .nm { font-family: var(--hand); font-size: 19px; line-height: 1; }
+  .sb .bar .track { display: flex; align-items: center; gap: 8px; margin-top: 5px; height: 22px; }
+  .sb .bar .fill { height: 18px; background: var(--ink); border-radius: 2px 4px 4px 2px; }
+  .sb .bar .v { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .sb .bar .what { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+  .sb .total { margin-top: 18px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); padding: 8px 12px; }
+  .sb .total b { font-family: var(--hand); font-weight: 400; font-size: 28px; line-height: 1; display: block; }
+  .sb .total span { font-size: 12.5px; line-height: 1.3; }
+  .sb .gates { position: absolute; left: 44px; right: 44px; top: 612px; display: flex; gap: 10px; }
+  .sb .gates span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; text-align: center; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 5px 8px; font-size: 12.5px; box-shadow: 2px 2px 0 var(--ink); }
+  .sb .gates b { font-weight: 700; }
+
+  /* ======== links panel (under the template's link list) ======== */
+  .sl .try { position: absolute; left: 44px; top: 16px; width: 720px; padding: 18px 22px 20px; }
+  .sl .try h3 { font-size: 33px; line-height: 1; margin-bottom: 16px; }
+  .sl .try ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .sl .try li { display: flex; align-items: center; gap: 12px; font-size: 19px; line-height: 1.3; }
+  .sl .try .badge { min-width: 32px; height: 32px; font-size: 18px; flex: none; }
+  .sl .watch { position: absolute; left: 800px; top: 16px; width: 436px; height: 303px; padding: 18px 22px 20px; }
+  .sl .watch h3 { font-size: 33px; line-height: 1; margin-bottom: 16px; }
+  .sl .watch .row { display: flex; gap: 18px; align-items: center; }
+  .sl .watch .qr { width: 184px; height: 184px; flex: none; display: block; image-rendering: pixelated; }
+  .sl .watch p { margin: 0 0 12px; font-size: 19px; line-height: 1.3; }
+  .sl .watch .url { margin: 0; font-weight: 700; font-size: 18px; white-space: nowrap; }
+
+  /* ======== brand block (title slide) ======== */
+  .sbr .dog { position: absolute; left: 0; top: 30px; width: 170px; height: 170px; }
+  .sbr .nm { position: absolute; left: 190px; top: 34px; font-family: var(--hand); font-size: 96px; line-height: 1; -webkit-text-stroke: 1px var(--ink); }
+  .sbr .tag { position: absolute; left: 192px; top: 142px; width: 440px; font-family: var(--hand); font-size: 24px; line-height: 1.15; }
+  .sbr .tag .hl { padding: 0 2px; }
+  .sbr .who { position: absolute; left: 4px; top: 236px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .sbr .who div { display: flex; gap: 6px; align-items: center; font-family: var(--hand); font-size: 18px; }
 </style>
 </head>
 <body>
 
-<!-- ====================================================================== -->
-<!-- 1 · COVER: theme, name, promise and vision                              -->
-<!-- ====================================================================== -->
-<section class="slide s1" id="s1">
-  <div class="dots" style="width:520px;height:520px;right:-120px;top:-150px"></div>
-  <div class="dots" style="width:360px;height:360px;left:-140px;bottom:-160px"></div>
-  <div class="sticker">AI Builder Cup 2026</div>
-  <div class="theme">Theme 5 · <b>Future of Work &amp; Enterprise Productivity</b></div>
-  <div class="name">FlowHub</div>
-  <div class="tag">Everything your company sells, in one place. Turned into <span class="hl">cited, priced proposals</span> by Gemini.</div>
-  <div class="vision panel">
-    <span class="sticker lbl" style="font-size:18px; transform:rotate(-2deg)">Our vision</span>
-    <p>Every company sells like it has a bid team.</p>
-    <ul>
-      <li><span class="mk ai"><i>AI</i>Gemini</span> does the legwork: finds, researches, maps, drafts.</li>
-      <li><span class="mk calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>Code</span> keeps it honest: sources, prices, checks.</li>
-      <li><span class="mk who"><i>Y</i>You</span> make the call, at every step.</li>
-    </ul>
-  </div>
-  <img class="hero" src="assets/flowhub-hero.webp" alt="The FlowHub dog sits calmly in a burning cartoon room, saying This is FlowHub">
-  <div class="live">Live on Google Cloud: <b>flowhub-331382621697.asia-southeast1.run.app</b></div>
-</section>
 
 <!-- ====================================================================== -->
 <!-- 2 · PROBLEM: six jobs on a cracked foundation                           -->
@@ -589,7 +623,7 @@
     <span class="lbl">Made to be used:</span>
     <span class="chip">Ask or tell from any screen (Ctrl+J)</span>
     <span class="chip">Live progress, step by step</span>
-    <span class="chip">Real files: Docs, Slides, Gmail</span>
+    <span class="chip">Real files: Docs, Slides, Gmail, Calendar</span>
     <span class="chip">A sample company in one click</span>
   </div>
   <div class="foot"><span class="brand"><img src="assets/flowhub-mark.png" alt="">FlowHub</span><span class="no">4</span></div>
@@ -620,8 +654,8 @@
     <div class="ans panel" id="a2"><h4>The offering graph, with sources</h4><p>Offerings, prices, results, partners and rules as typed data, each linked to its source page. Ask in plain words, get a cited answer.</p></div>
     <div class="ans panel" id="a3"><h4>Tell FlowHub, a teammate applies</h4><p>Anyone says what changed. FlowHub proposes the edit in the right tab, and a person applies it. Every block shows who did what.</p></div>
     <div class="ans panel" id="a4"><h4>Fit map and a go/no-go score</h4><p>Needs mapped to offerings, "Cannot meet" said out loud, a score computed in code, the company's selling rules enforced.</p></div>
-    <div class="ans panel" id="a5"><h4>The real deliverables</h4><p>A proposal in Google Docs, a client deck in Slides, an email ready in Gmail, pitch prep, and next steps from meeting notes.</p></div>
-    <div class="ans panel" id="a6"><h4>Six jobs, one flow</h4><p>From a news story to a reviewed, priced proposal in one sitting, with nothing retyped between steps.</p></div>
+    <div class="ans panel" id="a5"><h4>The real deliverables</h4><p>A proposal in Google Docs, a client deck in Slides, an email in Gmail, a quote, a voice rehearsal, and next steps from meeting notes.</p></div>
+    <div class="ans panel" id="a6"><h4>Six jobs, one flow</h4><p>From a news story or an inbox email to a reviewed, priced proposal in one sitting, with nothing retyped.</p></div>
   </div>
   <div class="foot"><span class="brand"><img src="assets/flowhub-mark.png" alt="">FlowHub</span><span class="no">5</span></div>
 </section>
@@ -648,33 +682,33 @@
     <div class="step"><span class="badge">4</span><h4>Research</h4></div>
     <div class="step"><span class="badge">5</span><h4>Fit &amp; pricing</h4></div>
     <div class="step"><span class="badge">6</span><h4>Write &amp; review</h4></div>
-    <div class="step"><span class="badge">7</span><h4>Doc, deck &amp; email</h4></div>
-    <div class="step"><span class="badge">8</span><h4>Pitch prep</h4></div>
+    <div class="step"><span class="badge">7</span><h4>Doc, deck &amp; quote</h4></div>
+    <div class="step"><span class="badge">8</span><h4>Pitch prep &amp; rehearsal</h4></div>
     <div class="step"><span class="badge">9</span><h4>After the meeting</h4></div>
 
     <!-- AI lane -->
     <div class="lane-lbl ai-row"><span class="mk ai" style="padding-right:6px"><i>AI</i></span>Gemini<small>drafts, reads, searches</small></div>
     <div class="cell ai-row">Turns a sentence or a PDF into typed changes.<div class="chips"><span class="tier flash">Flash</span><span class="cap">PDF reading</span><span class="cap">JSON schema</span></div></div>
     <div class="cell ai-row">Four news searches at once, grouped into stories.<div class="chips"><span class="tier flash">Flash</span><span class="cap">Grounding</span></div></div>
-    <div class="cell ai-row">Reads an invite, email, RFP or website.<div class="chips"><span class="tier flash">Flash</span><span class="cap">JSON schema</span><span class="cap">URL context</span></div></div>
+    <div class="cell ai-row">Reads an email, web form, invite, RFP or website.<div class="chips"><span class="tier flash">Flash</span><span class="cap">JSON schema</span><span class="cap">URL context</span></div></div>
     <div class="cell ai-row">Searches in parallel, reads their site, infers needs.<div class="chips"><span class="tier flash">Flash</span><span class="tier pro">Argon</span><span class="cap">Grounding</span><span class="cap">URL context</span></div></div>
     <div class="cell ai-row">Maps needs to offerings, then picks price lines.<div class="chips"><span class="tier pro">Argon</span><span class="tier flash">Flash</span><span class="cap">Function calls</span></div></div>
     <div class="cell ai-row">Writer drafts; Reviewer checks every claim.<div class="chips"><span class="tier pro">Argon</span><span class="cap">JSON schema</span></div></div>
-    <div class="cell ai-row">Writes the client deck and the email.<div class="chips"><span class="tier pro">Argon</span><span class="tier flash">Flash</span></div></div>
-    <div class="cell ai-row">Pitch on a page, likely questions; marks practice.<div class="chips"><span class="tier pro">Argon</span><span class="tier flash">Flash</span></div></div>
-    <div class="cell ai-row">Turns rough notes into next steps.<div class="chips"><span class="tier pro">Argon</span></div></div>
+    <div class="cell ai-row">Writes the client deck, the email and the quote wording.<div class="chips"><span class="tier pro">Argon</span><span class="tier flash">Flash</span></div></div>
+    <div class="cell ai-row">Pitch on a page; plays the buyer by voice, then coaches.<div class="chips"><span class="tier pro">Argon</span><span class="tier flash">Flash</span><span class="tier flash" style="background:var(--yellow)">Live</span></div></div>
+    <div class="cell ai-row">Turns notes from Drive, or pasted, into next steps.<div class="chips"><span class="tier pro">Argon</span></div></div>
 
     <div class="gap-row" style="grid-column: 1 / -1"></div>
     <!-- Code lane -->
     <div class="lane-lbl calc-row"><span class="mk calc" style="padding:2px 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01"/></svg></span>Code<small>checks, copies, scores</small></div>
     <div class="cell calc-row">A price must appear word for word in its source.</div>
     <div class="cell calc-row">Keeps sourced sentences; scores each lead.</div>
-    <div class="cell calc-row">Never guesses a company; checks page refs.</div>
+    <div class="cell calc-row">Never guesses a company; checks quotes and page refs.</div>
     <div class="cell calc-row">No grounding source, no claim. Drops are counted.</div>
     <div class="cell calc-row">Exclusions first. Score by formula. Prices copied.</div>
     <div class="cell calc-row">Renders prices; blocks unbacked claims and cost.</div>
-    <div class="cell calc-row">Drops any line no proposal claim backs.</div>
-    <div class="cell calc-row">Checks every amount against approved prices.</div>
+    <div class="cell calc-row">Totals the quote; drops any line no claim backs.</div>
+    <div class="cell calc-row">Checks every amount you say against approved prices.</div>
     <div class="cell calc-row">Keeps only points quoted from the notes.</div>
 
     <div class="gap-row" style="grid-column: 1 / -1"></div>
@@ -686,8 +720,8 @@
     <div class="cell you-row">Gate B<br>approve brief</div>
     <div class="cell you-row">Gate C<br>edit the fit</div>
     <div class="cell you-row">Gate D<br>decide flags</div>
-    <div class="cell you-row">Send from your Gmail</div>
-    <div class="cell you-row">Practise</div>
+    <div class="cell you-row">Approve, send from Gmail</div>
+    <div class="cell you-row">Rehearse</div>
     <div class="cell you-row">Tick off steps</div>
   </div>
 
@@ -696,9 +730,9 @@
     <span><b>Every step leaves a trail:</b> each AI and code step shows live in the deal room, and every gate records who passed it.</span>
   </div>
   <div class="stats">
-    <div class="stat panel soft"><b>10</b><span>agent roles, orchestrated in code</span></div>
-    <div class="stat panel soft"><b>2</b><span>Gemini models: 4 Argon to reason, 3.8 Flash for speed</span></div>
-    <div class="stat panel soft"><b>5</b><span>Gemini capabilities, each where it fits</span></div>
+    <div class="stat panel soft"><b>12</b><span>agent roles, orchestrated in code</span></div>
+    <div class="stat panel soft"><b>3</b><span>Gemini models: 4 Argon, 3.8 Flash, 3.8 Live</span></div>
+    <div class="stat panel soft"><b>6</b><span>Gemini capabilities, each where it fits</span></div>
     <div class="stat panel soft"><b>4</b><span>approval gates in every deal</span></div>
     <div class="stat panel soft"><b>0</b><span>prices typed by a model, or unsourced claims kept</span></div>
   </div>
@@ -715,18 +749,18 @@
     <div class="shot" style="left:0; transform:rotate(-1deg)"><div class="bar"><i></i><i></i><i></i><span>MR D.I.Y. · Research brief</span></div><div class="img" data-shot="research.png"></div></div>
     <div class="shot" style="left:408px; transform:rotate(0.6deg)"><div class="bar"><i></i><i></i><i></i><span>MR D.I.Y. · Fit map &amp; pricing</span></div><div class="img" data-shot="fit.png"></div></div>
     <div class="shot" style="left:816px; transform:rotate(-0.5deg)"><div class="bar"><i></i><i></i><i></i><span>MR D.I.Y. · Write &amp; review</span></div><div class="img" data-shot="review.png"></div></div>
-    <div class="cap7" style="left:0"><h3><span class="badge">1</span>No source, no claim</h3><p>14 facts from 18 sources, cut from Google Search grounding. 4 sentences had no source, so they were dropped and counted.</p></div>
-    <div class="cap7" style="left:408px"><h3><span class="badge">2</span>Honest fit, real prices</h3><p>One need is marked "Cannot meet". The score is a formula: 57, Consider. The AI picked 8 price lines; code copied every price.</p></div>
-    <div class="cap7" style="left:816px"><h3><span class="badge">3</span>Reviewed, then yours</h3><p>26 of 26 claims backed by research or the catalogue. An unbacked claim would block the Doc until a person decides.</p></div>
+    <div class="cap7" style="left:0"><h3><span class="badge">1</span>No source, no claim</h3><p>17 facts from 20 sources, cut from Google Search grounding. A sentence with no source is dropped and counted, never shown.</p></div>
+    <div class="cap7" style="left:408px"><h3><span class="badge">2</span>Honest fit, real prices</h3><p>One need is marked "Cannot meet". The score is a formula: 73, Go. The AI picked 7 price lines; code copied every price.</p></div>
+    <div class="cap7" style="left:816px"><h3><span class="badge">3</span>Reviewed, then yours</h3><p>24 of 24 claims backed by research or the catalogue. An unbacked claim would block the Doc until a person decides.</p></div>
   </div>
-  <div class="eval panel soft">
-    <div class="lbl">Eval, real Gemini runs<small>6 deals, 6 messages, 3 sellers · 16 Oct 2026</small></div>
-    <div class="m good"><b>48/48</b><span>prices traced to a rate-card cell or fee line</span></div>
-    <div class="m good"><b>9/9</b><span>planted unsupported claims caught</span></div>
-    <div class="m good"><b>0/6</b><span>drafts with a cost amount in them</span></div>
-    <div class="m good"><b>7/7</b><span>selling-rule and scope conflicts caught</span></div>
-    <div class="m good"><b>31/32</b><span>needs mapped to the expected offering</span></div>
-    <div class="m good"><b>6/6</b><span>Ask or tell messages, exactly the right changes</span></div>
+  <div class="flow7">
+    <span class="g">Gate A ✓</span><i>→</i>
+    <span class="st"><b>Research</b> 51 s</span><i>→</i>
+    <span class="g">Gate B ✓</span><i>→</i>
+    <span class="st"><b>Fit &amp; pricing</b> 1 min 50 s</span><i>→</i>
+    <span class="g">Gate C ✓</span><i>→</i>
+    <span class="st"><b>Write &amp; review</b> 2 min 9 s</span><i>→</i>
+    <span class="g">Gate D: send it</span>
   </div>
   <div class="foot"><span class="brand"><img src="assets/flowhub-mark.png" alt="">FlowHub</span><span class="no">7</span></div>
 </section>
@@ -788,47 +822,51 @@
 <!-- ====================================================================== -->
 <section class="slide s9" id="s9">
   <div class="kicker">Under the hood</div>
-  <h1 class="title" style="font-size:40px; top:66px">All on Google Cloud: <span class="soft">one Cloud Run service, Gemini on Agent Platform.</span></h1>
+  <h1 class="title" style="font-size:38px; top:66px">All on Google Cloud: <span class="soft">two Cloud Run services, Gemini on Agent Platform.</span></h1>
 
   <!-- tier 1: outside Google Cloud -->
-  <div class="box panel soft" style="left:40px; top:132px; width:480px; height:72px">
+  <div class="box panel soft" style="left:40px; top:132px; width:380px; height:72px">
     <h4>Sales staff, in the browser</h4>
-    <p>Gets live progress from Firestore listeners (dashed). Never writes to the database, never calls a model.</p>
+    <p>Live progress from Firestore listeners (dashed). Never writes to the database, never calls a model.</p>
   </div>
-  <div class="box panel soft" style="left:556px; top:132px; width:168px; height:72px">
-    <h4><img class="lg" src="assets/logos/openverse.svg" alt="" style="width:20px; height:20px; margin-right:6px; vertical-align:-3px">Openverse</h4>
-    <p>Open-licence photos, credited</p>
+  <div class="box panel soft" style="left:440px; top:132px; width:400px; height:72px">
+    <h4>Their sales inbox: an Apps Script</h4><span class="lgs" style="position:absolute; right:12px; top:9px"><img class="lg" src="assets/logos/gmail.svg" alt="" style="width:22px; height:22px;"></span>
+    <p>Sends new emails and website-form answers in, books invites with Meet, finds meeting notes in Drive.</p>
   </div>
-  <div class="box panel soft" style="left:760px; top:132px; width:480px; height:72px">
+  <div class="box panel soft" style="left:860px; top:132px; width:380px; height:72px">
     <h4>Their own Google Workspace</h4><span class="lgs" style="position:absolute; right:12px; top:9px"><img class="lg" src="assets/logos/docs.svg" alt="" style="width:22px; height:22px;"><img class="lg" src="assets/logos/slides.svg" alt="" style="width:22px; height:22px;"><img class="lg" src="assets/logos/gmail.svg" alt="" style="width:22px; height:22px;"></span>
-    <p><b>Docs</b> proposal · <b>Slides</b> deck · <b>Gmail</b> draft they send. One <span class="mono" style="font-size:11px">drive.file</span> token, used once, never stored.</p>
+    <p><b>Docs</b> proposal and quote · <b>Slides</b> deck · <b>Gmail</b> draft. One <span class="mono" style="font-size:11px">drive.file</span> token, used once, never stored.</p>
   </div>
 
   <!-- Google Cloud region -->
   <div class="gcp"></div>
-  <span class="sticker" style="position:absolute; left:262px; top:210px; font-size:17px; z-index:3">Google Cloud · asia-southeast1</span>
+  <span class="sticker" style="position:absolute; left:470px; top:210px; font-size:17px; z-index:3">Google Cloud · asia-southeast1</span>
 
-  <!-- tier 2: Cloud Run, the heavy anchor -->
+  <!-- tier 2: Cloud Run, two services -->
+  <div class="box panel live">
+    <h4 style="font-size:20px"><img class="lg" src="assets/logos/cloud-run.svg" alt="" style="width:22px; height:22px; margin-right:6px; vertical-align:-4px">Cloud Run · live</h4>
+    <p style="margin-top:6px">Voice relay for rehearsal. Checks the sign-in and the workspace, then streams audio to <b>Gemini Live</b>.</p>
+  </div>
   <div class="box panel run">
-    <h4 style="font-size:23px"><img class="lg" src="assets/logos/cloud-run.svg" alt="" style="width:28px; height:28px; margin-right:7px; vertical-align:-6px">Cloud Run</h4><span class="muted" style="position:absolute; left:232px; top:13px; font-size:12.5px"><img class="lg" src="assets/logos/nextjs.svg" alt="" style="width:16px; height:16px; margin-right:6px; vertical-align:-3px">One Next.js service: the app and every pipeline. Scales to zero.</span>
-    <div class="inner" style="left:14px; top:44px; width:200px; height:70px"><h5>UI</h5><p>React, Tailwind, shadcn/ui. Live progress, never a write.</p></div>
-    <div class="inner" style="left:228px; top:44px; width:200px; height:70px"><h5>Server actions</h5><p>The only writer: Zod checks, caps, audit trail.</p></div>
-    <div class="inner" style="left:442px; top:44px; width:200px; height:70px"><h5>Run-stage route</h5><p>Called by Cloud Tasks only (OIDC), with IDs only.</p></div>
-    <div class="inner" style="left:656px; top:44px; width:526px; height:70px; background:var(--ai-soft); border-color:var(--ai)"><h5 style="color:var(--ai)"><img class="lg" src="assets/logos/typescript.svg" alt="" style="width:16px; height:16px; margin-right:6px; vertical-align:-2px">Pipelines: 10 agent roles, orchestrated in code</h5><p>TypeScript steps, each logged as AI or Calculated. Every run reads Firestore, writes back and ends: nothing kept in memory.</p></div>
+    <h4 style="font-size:23px"><img class="lg" src="assets/logos/cloud-run.svg" alt="" style="width:28px; height:28px; margin-right:7px; vertical-align:-6px">Cloud Run</h4><span class="muted" style="position:absolute; left:186px; top:13px; font-size:12.5px"><img class="lg" src="assets/logos/nextjs.svg" alt="" style="width:16px; height:16px; margin-right:6px; vertical-align:-3px">The app and every pipeline, in one Next.js service. Both services scale to zero.</span>
+    <div class="inner" style="left:14px; top:44px; width:130px; height:70px"><h5>UI</h5><p>React, Tailwind, shadcn/ui.</p></div>
+    <div class="inner" style="left:158px; top:44px; width:160px; height:70px"><h5>Server actions</h5><p>The only writer: Zod checks, caps, audit.</p></div>
+    <div class="inner" style="left:332px; top:44px; width:220px; height:70px"><h5>Internal routes</h5><p>Stages: Cloud Tasks only (OIDC). Inbox: a workspace key.</p></div>
+    <div class="inner" style="left:566px; top:44px; width:370px; height:70px; background:var(--ai-soft); border-color:var(--ai)"><h5 style="color:var(--ai)"><img class="lg" src="assets/logos/typescript.svg" alt="" style="width:16px; height:16px; margin-right:6px; vertical-align:-2px">Pipelines: 12 agent roles, orchestrated in code</h5><p>TypeScript steps, each logged as AI or Calculated. Every run reads Firestore, writes back and ends.</p></div>
   </div>
 
   <!-- tier 3: data on the left, Gemini on the right -->
-  <div class="box panel soft" style="left:40px; top:404px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/databases.svg" alt="" style="width:24px; height:24px; margin-right:6px; vertical-align:-5px">Firestore</h4><p>Offering graph, deal rooms, progress events. The system of record.</p></div>
+  <div class="box panel soft" style="left:40px; top:404px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/databases.svg" alt="" style="width:24px; height:24px; margin-right:6px; vertical-align:-5px">Firestore</h4><p>Offering graph, deal rooms, inbox, progress events. The system of record.</p></div>
   <div class="box panel soft" style="left:374px; top:404px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/integration.svg" alt="" style="width:24px; height:24px; margin-right:6px; vertical-align:-5px">Cloud Tasks</h4><p>Queues each deal-room stage and each PDF read, with safe retries.</p></div>
-  <div class="box panel soft" style="left:40px; top:502px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/cloud-storage.svg" alt="" style="width:24px; height:24px; margin-right:6px; vertical-align:-5px">Cloud Storage</h4><p>Uploaded PDFs, read by Gemini directly.</p></div>
-  <div class="box panel soft" style="left:374px; top:502px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/firebase.svg" alt="" style="width:22px; height:22px; margin-right:6px; vertical-align:-4px">Firebase Auth</h4><p>Google sign-in. Every read is scoped to one workspace.</p></div>
+  <div class="box panel soft" style="left:40px; top:502px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/cloud-storage.svg" alt="" style="width:24px; height:24px; margin-right:6px; vertical-align:-5px">Cloud Storage</h4><p>Uploaded PDFs and scans, read by Gemini directly.</p></div>
+  <div class="box panel soft" style="left:374px; top:502px; width:316px; height:82px"><h4><img class="lg" src="assets/logos/firebase.svg" alt="" style="width:22px; height:22px; margin-right:6px; vertical-align:-4px">Firebase Auth &amp; Hosting</h4><p>Google sign-in, reads scoped to one workspace. Hosting serves the demo seller's site.</p></div>
 
   <div class="box panel gem">
     <h4><img class="lg" src="assets/logos/gemini.svg" alt="" style="width:22px; height:22px; margin-right:5px; vertical-align:-4px"><img class="lg" src="assets/logos/agent-platform.svg" alt="" style="width:24px; height:24px; margin-right:7px; vertical-align:-5px">Gemini Enterprise Agent Platform</h4>
     <div class="model"><span class="tier pro">4 Argon</span><span>Reasons: inferences, fit, writing, review, coaching, planning</span></div>
-    <div class="model"><span class="tier flash">3.8 Flash</span><span>Fast: intake, PDF reading, grounded search, pricing picks, Ask or tell</span></div>
-    <div class="chips"><span class="cap">Google Search grounding</span><span class="cap">URL context</span><span class="cap">File understanding</span><span class="cap">Structured output</span><span class="cap">Function calling</span></div>
-    <p style="font-size:11.5px; margin-top:7px" class="muted">Called through <span class="mono" style="font-size:11px">@google/genai</span> with the service's own identity. Model names live in one file.</p>
+    <div class="model"><span class="tier flash">3.8 Flash</span><span>Fast: intake, PDFs, grounded search, prices, Ask or tell, inbox</span></div>
+    <div class="model"><span class="tier flash" style="background:var(--yellow)">3.8 Live</span><span>The buyer's voice in rehearsal, through the relay</span></div>
+    <div class="chips"><span class="cap">Google Search grounding</span><span class="cap">URL context</span><span class="cap">File understanding</span><span class="cap">Structured output</span><span class="cap">Function calling</span><span class="cap">Live API</span></div>
   </div>
 
   <!-- tier 4 -->
@@ -847,19 +885,22 @@
       <marker id="s9a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5 0.5 L11.5 6 L0.5 11.5 Z" fill="oklch(0.445 0.079 222.2)" stroke="none"/></marker>
     </defs>
     <g stroke="oklch(0.205 0.012 75)" stroke-width="2.4">
-      <path d="M196 213 C 198 236, 194 260, 196 278" marker-end="url(#s9h)"/>
-      <path d="M320 375 C 318 384, 322 390, 320 397" marker-end="url(#s9h)"/>
+      <path d="M140 213 C 141 222, 139 229, 140 236" marker-start="url(#s9h)" marker-end="url(#s9h)"/>
+      <path d="M395 213 C 396 222, 394 229, 395 236" marker-end="url(#s9h)"/>
+      <path d="M720 213 C 721 222, 719 229, 720 236" marker-start="url(#s9h)" marker-end="url(#s9h)"/>
+      <path d="M1100 236 C 1100 228, 1102 220, 1100 213" marker-end="url(#s9h)"/>
+      <path d="M330 375 C 328 384, 332 390, 330 397" marker-end="url(#s9h)"/>
       <path d="M570 398 C 568 390, 572 382, 570 376" marker-end="url(#s9h)"/>
       <path d="M598 375 C 600 384, 596 390, 598 397" marker-end="url(#s9h)"/>
-      <path d="M700 236 C 700 228, 702 220, 700 213" marker-end="url(#s9h)"/>
-      <path d="M1000 236 C 1000 228, 998 220, 1000 213" marker-end="url(#s9h)"/>
       <path d="M34 445 C 8 440, 6 300, 8 230 C 10 190, 14 172, 34 170" stroke-dasharray="7 6" marker-end="url(#s9h)"/>
     </g>
     <path d="M960 375 C 958 384, 962 390, 960 397" stroke="oklch(0.445 0.079 222.2)" stroke-width="2.6" marker-end="url(#s9a)"/>
   </svg>
-  <div class="wire-lbl" style="left:330px; top:379px">writes</div>
-  <div class="wire-lbl" style="left:608px; top:379px">queue, then OIDC call</div>
-  <div class="wire-lbl" style="left:1010px; top:209px">Doc and Slides, at Finalise</div>
+  <div class="wire-lbl" style="left:150px; top:207px">audio only</div>
+  <div class="wire-lbl" style="left:730px; top:207px">leads and notes in, invites out</div>
+  <div class="wire-lbl" style="left:1110px; top:207px">Doc, Slides, quote</div>
+  <div class="wire-lbl" style="left:340px; top:379px">writes</div>
+  <div class="wire-lbl" style="left:608px; top:379px">queue, then OIDC</div>
   <div class="wire-lbl" style="left:970px; top:379px; color:var(--ai)">every model call</div>
   <div class="foot"><span class="brand"><img src="assets/flowhub-mark.png" alt="">FlowHub</span><span class="no">9</span></div>
 </section>
@@ -948,47 +989,26 @@
   <div class="built panel">
     <h3>Built and live today</h3>
     <ul>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>The hub, Ask or tell, PDFs and scans</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>News scout: today's paper of sourced leads</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Deal room: intake to reviewed proposal</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Google Doc, Slides deck, Gmail draft</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Pitch prep with marked practice</li>
-      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Next steps from meeting notes</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>The hub, graph view, Ask or tell with PDFs and scans</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Leads from the news, Gmail and a website form</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Deal room: intake to a reviewed proposal</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Google Doc, Slides deck, Gmail draft, Calendar invite</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Quotes with approval</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Pitch prep and voice rehearsal with Gemini Live</li>
+      <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Next steps from meeting notes in Google Drive</li>
     </ul>
   </div>
-  <img src="assets/flowhub-mark.png" alt="" style="position:absolute; left:262px; top:584px; width:78px; height:78px; z-index:3">
-  <div class="bubble t-right" style="left:146px; top:604px; font-size:18px; padding:5px 12px">We're here</div>
+  <img src="assets/flowhub-mark.png" alt="" style="position:absolute; left:262px; top:576px; width:78px; height:78px; z-index:3">
+  <div class="bubble t-right" style="left:146px; top:596px; font-size:18px; padding:5px 12px">We're here</div>
 
-  <div class="stop panel soft" style="left:420px; top:236px"><span class="sticker when">Next</span><h3>The morning paper, on its own</h3><p>The news scout runs every morning on a schedule, so fresh, scored leads are waiting when the team logs in.</p></div>
-  <div class="stop panel soft" style="left:600px; top:516px"><span class="sticker when">Next</span><h3>A mock meeting, out loud</h3><p>Rehearse the pitch by voice with Gemini Live playing the client, briefed on the real deal, then get marked.</p></div>
-  <div class="stop panel soft" style="left:740px; top:150px"><span class="sticker when">Next</span><h3>Quotes, clients and team roles</h3><p>Quotes with approval, client records, and Owner, Editor and Viewer roles, already in the data model.</p></div>
-  <div class="stop panel soft" style="left:944px; top:392px; width:290px"><span class="sticker when" style="background:#fff">Later</span><h3>Agents that follow through</h3><p>Agents that chase next steps, draft supplier asks and learn from wins and losses. Each change is still applied by a person.</p></div>
-  <div class="stop panel soft" style="left:944px; top:552px; width:232px; padding:8px 12px"><span class="sticker when" style="background:#fff">Later</span><h3 style="font-size:20px">Tenders, languages, connectors</h3><p style="font-size:12px">Compliance matrix and bid/no-bid. Malay, Chinese and Bahasa Indonesia. Calendar, inbox and CRM intake.</p></div>
+  <div class="stop panel soft" style="left:440px; top:236px"><span class="sticker when">Next</span><h3>The morning paper, on its own</h3><p>The news scout runs every morning on a schedule, so fresh, scored leads are waiting when the team logs in.</p></div>
+  <div class="stop panel soft" style="left:600px; top:516px"><span class="sticker when">Next</span><h3>WhatsApp and CRM leads</h3><p>Leads from WhatsApp Business and the team's CRM, read and checked like an email, into the same inbox.</p></div>
+  <div class="stop panel soft" style="left:740px; top:150px"><span class="sticker when">Next</span><h3>Clients and team roles</h3><p>A won deal becomes a client record. Owner, Editor and Viewer roles are already in the data model.</p></div>
+  <div class="stop panel soft" style="left:944px; top:384px; width:290px"><span class="sticker when" style="background:#fff">Later</span><h3>Agents that follow through</h3><p>Agents that chase next steps, draft supplier asks and learn from wins and losses. Each change is still applied by a person.</p></div>
+  <div class="stop panel soft" style="left:944px; top:540px; width:232px; padding:8px 12px"><span class="sticker when" style="background:#fff">Later</span><h3 style="font-size:20px">Tenders and languages</h3><p style="font-size:12px">A compliance matrix and bid/no-bid for tenders. Malay, Chinese and Bahasa Indonesia.</p></div>
   <div class="foot" style="left:auto; right:56px"><span class="no">12</span></div>
 </section>
 
-<!-- ====================================================================== -->
-<!-- 13 · CLOSE                                                              -->
-<!-- ====================================================================== -->
-<section class="slide s13" id="s13">
-  <div class="dots" style="width:520px;height:520px;left:-180px;top:-120px"></div>
-  <img class="hero" src="assets/flowhub-hero.webp" alt="This is FlowHub">
-  <div class="big">The chaos is real.<br>FlowHub stays calm.</div>
-  <div class="motto">
-    <div><span class="mk ai"><i>AI</i>Gemini</span> does the legwork.</div>
-    <div><span class="mk calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/></svg>Code</span> keeps it honest.</div>
-    <div><span class="mk who"><i>Y</i>You</span> make the call.</div>
-  </div>
-  <div class="trythis panel soft">
-    <h3>Try it yourself in five minutes</h3>
-    <ol>
-      <li><span class="badge">1</span><span>Sign in with Google and press <b>Try with sample data</b>.</span></li>
-      <li><span class="badge">2</span><span>Pick <b>Olvessa Cloud</b>. MR D.I.Y. is waiting at Gate A.</span></li>
-      <li><span class="badge">3</span><span>Press <b>Research this prospect</b> and watch a cited brief build live.</span></li>
-      <li><span class="badge">4</span><span>Approve each gate: fit, prices, then a reviewed proposal.</span></li>
-    </ol>
-  </div>
-</section>
 
 <!-- ====================================================================== -->
 <!-- 14 · SOURCES                                                            -->
@@ -1011,7 +1031,7 @@
           <span class="url">salesforce.com/news/stories/sales-research-2023/</span>
         </div>
         <div class="it">
-          <div class="claim"><span class="on">Slide 10</span>MSMEs were 96.1% of Malaysian business establishments in 2024 (1,086,386 firms)</div>
+          <div class="claim"><span class="on">Slide 13</span>MSMEs were 96.1% of Malaysian business establishments in 2024 (1,086,386 firms)</div>
           <div class="from">OECD, Financing SMEs and Entrepreneurs 2026: Malaysia, citing the Department of Statistics Malaysia (DOSM)</div>
           <span class="url">oecd.org/en/publications/financing-smes-and-entrepreneurs-2026_075d8058-en/full-report/malaysia_7e143185.html</span>
         </div>
@@ -1021,20 +1041,20 @@
       <h3>From FlowHub itself</h3>
       <div class="items">
         <div class="it">
-          <div class="claim"><span class="on">Slide 7</span>Eval results: 48/48, 9/9, 0/6, 7/7, 31/32, 6/6</div>
+          <div class="claim"><span class="on">Slide 12</span>Eval results: 48/48, 9/9, 0/6, 7/7, 31/32, 6/6</div>
           <div class="from">FlowHub's eval: the real pipelines on Gemini, on 6 opportunities and 6 Ask or tell messages across the 3 sample sellers, run on 16 Oct 2026</div>
         </div>
         <div class="it">
-          <div class="claim"><span class="on">Slides 4, 7</span>Screenshots and the MR D.I.Y. figures</div>
-          <div class="from">The deployed prototype on 17 Oct 2026, Olvessa Cloud sample. MR D.I.Y. Group (M) Berhad was researched live from public web sources; every fact in the app carries its grounding link</div>
+          <div class="claim"><span class="on">Slides 3, 11, 12</span>Screenshots and the MR D.I.Y. figures</div>
+          <div class="from">The deployed prototype, Olvessa Cloud sample: the timed run on 17 Oct 2026, the screenshots on 1 Dec 2026. MR D.I.Y. Group (M) Berhad was researched live from public web sources; every fact in the app carries its grounding link</div>
         </div>
         <div class="it">
-          <div class="claim"><span class="on">Slides 6, 9, 11</span>Agent roles, models, architecture and caps</div>
-          <div class="from">FlowHub's code and its architecture decision records: Gemini 4 Argon and Gemini 3.8 Flash as pinned in the build, daily caps from the product requirements</div>
+          <div class="claim"><span class="on">Slides 8, 9, 10, 14</span>Agent roles, models, architecture and caps</div>
+          <div class="from">FlowHub's code and its architecture decision records: Gemini 4 Argon, 3.8 Flash and 3.8 Live as pinned in the build, daily caps from the product requirements</div>
         </div>
         <div class="it">
-          <div class="claim"><span class="on">Slides 3, 8, 11</span>Sample sellers and prices</div>
-          <div class="from">Olvessa Cloud, Yorvex Workforce and Trassoq Hardware, their staff and their prices are fictional. Products named in slide 3 are examples of each category</div>
+          <div class="claim"><span class="on">Slides 4, 6, 14</span>Sample sellers and prices</div>
+          <div class="from">Olvessa Cloud, Yorvex Workforce and Trassoq Hardware, their staff and their prices are fictional. Products named on slide 4 are examples of each category</div>
         </div>
       </div>
     </div>
@@ -1042,12 +1062,12 @@
       <h3>Logos, art and fonts</h3>
       <div class="items">
         <div class="it">
-          <div class="claim"><span class="on">Slide 9</span>Google Cloud product logos</div>
+          <div class="claim"><span class="on">Slides 9, 10</span>Google Cloud product logos</div>
           <div class="from">Google Cloud product and category icons, provided for architecture diagrams</div>
           <span class="url">cloud.google.com/icons</span>
         </div>
         <div class="it">
-          <div class="claim"><span class="on">Slide 9</span>Gemini, Firebase, Workspace, Next.js and other logos</div>
+          <div class="claim"><span class="on">Slides 9, 10</span>Gemini, Firebase, Workspace, Next.js and other logos</div>
           <div class="from">Simple Icons 13.21.0, released under CC0 1.0</div>
           <span class="url">simpleicons.org</span>
         </div>
@@ -1059,11 +1079,156 @@
           <div class="claim"><span class="on">All slides</span>The dog and the doodles</div>
           <div class="from">FlowHub's brand art; the diagrams and doodles were drawn for this deck</div>
         </div>
+        <div class="it">
+          <div class="claim"><span class="on">All slides</span>Slide frames, title and closing slides</div>
+          <div class="from">The official AI Builder Cup 2026 submission template</div>
+        </div>
       </div>
     </div>
   </div>
   <div class="note">Web sources read on 17 October 2026. Product names and logos are trademarks of their owners and only name the technology FlowHub uses.</div>
   <div class="foot" style="left:auto; right:56px"><span class="no">14</span></div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- FEATURES (template: List of features offered by the solution)          -->
+<!-- ====================================================================== -->
+<section class="slide sf" id="s-features">
+  <h1 class="title" style="font-size:42px">Sixteen features, <span class="soft">one flow from first lead to next step.</span></h1>
+  <div class="grid">
+    <div class="card panel soft know"><span class="ph">Know what you sell</span>
+      <div class="top"><span class="badge">1</span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><h3>The hub</h3></div>
+      <p>One page per offering, six tabs. Every price and result links to the page it came from.</p></div>
+    <div class="card panel soft know"><span class="ph">Know what you sell</span>
+      <div class="top"><span class="badge">2</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Ask or tell</h3></div>
+      <p>Type a sentence or drop a PDF, even a scan. FlowHub proposes the change; a person presses Apply.</p></div>
+    <div class="card panel soft know"><span class="ph">Know what you sell</span>
+      <div class="top"><span class="badge">3</span><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.2 15.6 7M7.3 8.2l3.6 7.6M16.9 9.2l-3.7 6.6"/></svg><h3>Graph view</h3></div>
+      <p>Offerings, results, scope rules and partners on one map, with a deal's fit map laid over it.</p></div>
+    <div class="card panel soft find"><span class="ph">Find the lead</span>
+      <div class="top"><span class="badge">4</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="14" rx="1.5"/><path d="M18 9h3v8a2 2 0 0 1-2 2M6 9h9M6 12h9M6 15h6"/></svg><h3>News scout</h3></div>
+      <p>Today's paper of sourced leads from recent news, scored in code. Open a deal in one click.</p></div>
+    <div class="card panel soft find"><span class="ph">Find the lead</span>
+      <div class="top"><span class="badge">5</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><h3>Inbox and web form</h3></div>
+      <p>Emails and website form answers are read, checked and scored. A clear lead reaches Gate A on its own.</p></div>
+    <div class="card panel soft find"><span class="ph">Find the lead</span>
+      <div class="top"><span class="badge">6</span><svg class="ic" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg><h3>Intake from anywhere</h3></div>
+      <p>Paste an email or invite, attach an RFP, tender or scan, or enter a company website.</p></div>
+    <div class="card panel soft win"><span class="ph">Win the deal</span>
+      <div class="top"><span class="badge">7</span><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><h3>Cited research</h3></div>
+      <p>Grounded searches run in parallel. A sentence with no source is dropped and counted.</p></div>
+    <div class="card panel soft win"><span class="ph">Win the deal</span>
+      <div class="top"><span class="badge">8</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h4.2a2.3 2.3 0 1 1 4.6 0H17v4.2a2.3 2.3 0 1 1 0 4.6V21H4z"/></svg><h3>Fit map and score</h3></div>
+      <p>Needs mapped to offerings, "Cannot meet" said out loud, and a go/no-go score by formula.</p></div>
+    <div class="card panel soft win"><span class="ph">Win the deal</span>
+      <div class="top"><span class="badge">9</span><svg class="ic" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><h3>Prices by code</h3></div>
+      <p>The AI picks rate-card lines; code copies every price and does every sum. Cost stays private.</p></div>
+    <div class="card panel soft win"><span class="ph">Win the deal</span>
+      <div class="top"><span class="badge">10</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="m14 7 3 3"/></svg><h3>Write and review</h3></div>
+      <p>The Writer drafts; the Reviewer checks every claim. An unbacked claim waits for a person.</p></div>
+    <div class="card panel soft close"><span class="ph">Close it</span>
+      <div class="top"><span class="badge">11</span><svg class="ic" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/></svg><h3>Send it forward</h3></div>
+      <p>A Google Doc, an 8-slide client deck, a Gmail draft and a Calendar invite with Meet.</p></div>
+    <div class="card panel soft close"><span class="ph">Close it</span>
+      <div class="top"><span class="badge">12</span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3>Quotes with approval</h3></div>
+      <p>Lines and totals by code from the approved prices. Checks in code gate the Owner's Approve.</p></div>
+    <div class="card panel soft close"><span class="ph">Close it</span>
+      <div class="top"><span class="badge">13</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21h8M7 12l3-3 3 2 4-4"/></svg><h3>Pitch prep</h3></div>
+      <p>A pitch on a page, likely questions with answers, and practice marked out of 10.</p></div>
+    <div class="card panel soft close"><span class="ph">Close it</span>
+      <div class="top"><span class="badge">14</span><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg><h3>Voice rehearsal</h3></div>
+      <p>Pitch out loud to a buyer played by Gemini Live, then get coached. Code checks every amount.</p></div>
+    <div class="card panel soft close"><span class="ph">Close it</span>
+      <div class="top"><span class="badge">15</span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 8 1.5 1.5L12 7M8 14l1.5 1.5L12 13M14.5 8.5H17M14.5 14.5H17"/></svg><h3>After the meeting</h3></div>
+      <p>Notes from Google Drive, or pasted, become next steps and emails, checked against the hub.</p></div>
+    <div class="card panel soft trust"><span class="ph">Trust</span>
+      <div class="top"><span class="badge">16</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Who did what</h3></div>
+      <p>Every block marked AI, Calculated or a person. The dog shows what the agents are doing.</p></div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TECHNOLOGIES (template: Technologies to be used in the solution)       -->
+<!-- ====================================================================== -->
+<section class="slide st" id="s-tech">
+  <h1 class="title" style="font-size:40px">How FlowHub uses Gemini, Cloud Run, <span class="soft">Firestore and Firebase.</span></h1>
+  <div class="grid">
+    <div class="tc panel gem">
+      <div class="hd"><img class="lg" src="assets/logos/gemini.svg" alt="" style="width:34px; height:34px;"><img class="lg" src="assets/logos/agent-platform.svg" alt="" style="width:36px; height:36px;"><div><h3>Gemini</h3><div class="role">4 Argon reasons, 3.8 Flash runs the fast steps, 3.8 Live plays the buyer, on Gemini Enterprise Agent Platform</div></div></div>
+      <div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>12 agent roles</b>, from news and inbox leads to next steps</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Google Search grounding</b>, <b>URL context</b> and <b>PDF and scan reading</b></span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Structured output</b>, <b>function calls</b> for prices, <b>Live API</b> for voice</span></div>
+    </div>
+    <div class="tc panel ">
+      <div class="hd"><img class="lg" src="assets/logos/cloud-run.svg" alt="" style="width:40px; height:40px;"><div><h3>Cloud Run</h3><div class="role">The app with every pipeline, and a voice relay to Gemini Live</div></div></div>
+      <div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span>Long stages are <b>queued in Cloud Tasks</b> and run on an internal route (OIDC only)</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Stateless runs</b>: read Firestore, write back, end. Nothing kept in memory</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Scales to zero</b>; built and deployed with Cloud Build</span></div>
+    </div>
+    <div class="tc panel ">
+      <div class="hd"><img class="lg" src="assets/logos/databases.svg" alt="" style="width:40px; height:40px;"><div><h3>Firestore</h3><div class="role">The system of record</div></div></div>
+      <div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span>The <b>offering graph</b>, with where every item came from and who confirmed it</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span>Deal rooms: the <b>AI's output kept untouched</b>, people edit a working copy</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Live progress events</b>, inbox leads, proposals, caps and the audit trail</span></div>
+    </div>
+    <div class="tc panel ">
+      <div class="hd"><img class="lg" src="assets/logos/firebase.svg" alt="" style="width:38px; height:38px;"><div><h3>Firebase</h3><div class="role">Sign-in, live updates, security rules and hosting</div></div></div>
+      <div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Firebase Auth</b>: Google sign-in, and the one-time Drive permission at Finalise</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Listeners</b> stream every step to the browser; <b>Hosting</b> serves the demo seller's site</span></div><div class="pt"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><span><b>Security rules</b>: members read only their workspace; no client ever writes</span></div>
+    </div>
+  </div>
+  <div class="also panel soft"><span class="lbl">Also in the stack</span><span class="chip"><img class="lg" src="assets/logos/integration.svg" alt="" style="width:18px; height:18px;">Cloud Tasks</span><span class="chip"><img class="lg" src="assets/logos/cloud-storage.svg" alt="" style="width:18px; height:18px;">Cloud Storage</span><span class="chip"><img class="lg" src="assets/logos/devops.svg" alt="" style="width:18px; height:18px;">Cloud Build, Artifact Registry</span><span class="chip"><img class="lg" src="assets/logos/docs.svg" alt="" style="width:17px; height:17px;"><img class="lg" src="assets/logos/slides.svg" alt="" style="width:17px; height:17px;"><img class="lg" src="assets/logos/gmail.svg" alt="" style="width:17px; height:17px;">Docs, Slides, Gmail, Calendar, Drive, Forms</span><span class="chip">Apps Script</span><span class="chip"><img class="lg" src="assets/logos/nextjs.svg" alt="" style="width:16px; height:16px;">Next.js</span><span class="chip"><img class="lg" src="assets/logos/react.svg" alt="" style="width:17px; height:17px;">React</span><span class="chip"><img class="lg" src="assets/logos/typescript.svg" alt="" style="width:16px; height:16px;">TypeScript</span><span class="chip"><img class="lg" src="assets/logos/tailwind.svg" alt="" style="width:17px; height:17px;">Tailwind CSS</span><span class="chip"><img class="lg" src="assets/logos/shadcn.svg" alt="" style="width:15px; height:15px;">shadcn/ui</span><span class="chip"><img class="lg" src="assets/logos/zod.svg" alt="" style="width:17px; height:17px;">Zod</span><span class="chip"><img class="lg" src="assets/logos/vitest.svg" alt="" style="width:16px; height:16px;">Vitest</span><span class="chip"><img class="lg" src="assets/logos/github-actions.svg" alt="" style="width:16px; height:16px;">GitHub Actions</span><span class="chip"><img class="lg" src="assets/logos/openverse.svg" alt="" style="width:16px; height:16px;">Openverse</span></div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- BENCHMARKING (template: Prototype Performance report/Benchmarking)     -->
+<!-- ====================================================================== -->
+<section class="slide sb" id="s-bench">
+  <h1 class="title" style="font-size:42px">Measured on real Gemini runs, <span class="soft">not a scripted demo.</span></h1>
+  <div class="ev panel">
+    <h3>The eval: every target met</h3>
+    <div class="sub">The real pipelines on Gemini: 6 deals and 6 Ask or tell messages across the 3 sample sellers, run on 16 Oct 2026</div>
+    <table><tr><th>Check</th><th>Result</th><th>Target</th><th></th></tr><tr><td>Prospect identified</td><td class="r">6/6</td><td class="t">90%</td><td class="ok">✓</td></tr><tr><td>Need mapped to the expected offering</td><td class="r">31/32</td><td class="t">80%</td><td class="ok">✓</td></tr><tr><td>Selling-rule and scope conflicts caught</td><td class="r">7/7</td><td class="t">100%</td><td class="ok">✓</td></tr><tr><td>Prices traced to a rate-card cell or fee line</td><td class="r">48/48</td><td class="t">100%</td><td class="ok">✓</td></tr><tr><td>Calculated totals correct</td><td class="r">11/11</td><td class="t">100%</td><td class="ok">✓</td></tr><tr><td>Planted unsupported claims flagged</td><td class="r">9/9</td><td class="t">100%</td><td class="ok">✓</td></tr><tr><td>Drafts with a cost amount</td><td class="r">0/6</td><td class="t">0</td><td class="ok">✓</td></tr><tr><td>Non-public results cited</td><td class="r">0/12</td><td class="t">0</td><td class="ok">✓</td></tr><tr><td>Ask or tell messages, exactly the right changes</td><td class="r">6/6</td><td class="t">5 of 6</td><td class="ok">✓</td></tr></table>
+  </div>
+  <div class="lv panel">
+    <h3>One live deal on the deployed app</h3>
+    <div class="sub">Olvessa Cloud and a real prospect, MR D.I.Y. Group (M) Berhad, 17 Oct 2026. Agent time per stage:</div>
+    <div class="bar"><div class="nm">Research</div><div class="track"><div class="fill" style="width:119px"></div><span class="v">51 s</span></div><div class="what">8 Google searches → 14 sourced facts, 18 sources, 4 dropped</div></div><div class="bar"><div class="nm">Fit and pricing</div><div class="track"><div class="fill" style="width:256px"></div><span class="v">1 min 50 s</span></div><div class="what">6 needs mapped, 1 "Cannot meet", score 57, 8 price lines</div></div><div class="bar"><div class="nm">Write and review</div><div class="track"><div class="fill" style="width:300px"></div><span class="v">2 min 9 s</span></div><div class="what">A full proposal; 26 of 26 claims backed</div></div>
+    <div class="total"><b>4 min 50 s of agent time</b><span>from a confirmed prospect to a reviewed, priced proposal, with a person approving each gate in between</span></div>
+  </div>
+  <div class="gates">
+    <span><b>471</b> unit tests passing</span>
+    <span>Lint, types and schema checked <b>on every push</b></span>
+    <span>Gemini busy errors and timeouts <b>retried with backoff</b></span>
+    <span><b>Daily caps</b> and a <b>kill switch</b></span>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- LINKS PANEL (sits under the template's list of links)                  -->
+<!-- ====================================================================== -->
+<section class="slide sl s-links" id="s-links">
+  <div class="try panel soft">
+    <h3>Try it yourself in five minutes</h3>
+    <ol>
+      <li><span class="badge">1</span><span>Open the final product link and sign in with Google.</span></li>
+      <li><span class="badge">2</span><span>Press <b>Try with sample data</b> and pick <b>Olvessa Cloud</b>.</span></li>
+      <li><span class="badge">3</span><span>MR D.I.Y. waits at Gate A: press <b>Research this prospect</b> and watch a cited brief build live.</span></li>
+      <li><span class="badge">4</span><span>Approve each gate: the fit, the prices, then a reviewed proposal you can send.</span></li>
+    </ol>
+  </div>
+  <div class="watch panel soft">
+    <h3>Watch the explainers</h3>
+    <div class="row">
+      <img class="qr" src="assets/qr-explainers.svg" alt="QR code for flowhub-explainers.web.app">
+      <div>
+        <p>8 short videos, one for each part of FlowHub. Made for phones.</p>
+        <p class="url">flowhub-explainers<br>.web.app</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- BRAND BLOCK (placed on the template's title slide)                     -->
+<!-- ====================================================================== -->
+<section class="slide sbr s-brand" id="s-brand">
+  <img class="dog" src="assets/flowhub-mark.png" alt="FlowHub's dog mark">
+  <div class="nm">FlowHub</div>
+  <div class="tag">Everything your company sells, in one place. Turned into <span class="hl">cited, priced proposals</span> by Gemini.</div>
 </section>
 
 <script>
