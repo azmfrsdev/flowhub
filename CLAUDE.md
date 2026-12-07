@@ -41,7 +41,9 @@ ADRs:
 
 **The design source is the mockup canvas,** page "v2 · Offering-centred" (private to the maintainers), for layout. The brand look comes from the logo (ADR-0013). `docs/design/DESIGN-BRIEF.md` is superseded for screens.
 
-**Deployed** from 2026-10-14: Cloud Run service `flowhub` in `asia-southeast1`, behind a budget alert. Redeploy with `npm run deploy` in `web/`, which reads the gitignored `web/.env.deploy`. Check the pinned models with `npm run check-models`. The demo seller's website is a second Firebase Hosting site, `olvessa-cloud`, in the same project and under the same budget alert: deploy it with `npm run deploy:site` in `web/` (ADR-0022).
+**Paused since 2026-12-04,** after the Cup ended (Top 50, not Top 10). The Cloud Run services `flowhub` and `flowhub-live` and their images were deleted, the `run-stage` queue is paused, and billing is being removed from `flowhub-cup26` so it runs on the free Firebase plan: Hosting, Firestore and Auth stay; Cloud Run, Cloud Tasks and Gemini need billing. To revive, re-link a billing account, resume the queue (`gcloud tasks queues resume run-stage --location asia-southeast1`), then deploy as below.
+
+**Deployed** from 2026-10-14 to 2026-12-04: Cloud Run service `flowhub` in `asia-southeast1`, behind a budget alert. Redeploy with `npm run deploy` in `web/`, which reads the gitignored `web/.env.deploy`. Check the pinned models with `npm run check-models`. The demo seller's website is a second Firebase Hosting site, `olvessa-cloud`, in the same project and under the same budget alert: deploy it with `npm run deploy:site` in `web/` (ADR-0022).
 
 ## This repository is public
 
